@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What You Actually Want - ANANNA Embodiment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --wine-dark: #6B1B3F;
+            --wine: #8B2952;
+            --wine-light: #B94F73;
+            --wine-pale: #E8C5D5;
+            --cream: #F8F5F0;
+            --cream-dark: #E8E3DC;
+            --gold: #D4AF37;
+            --charcoal: #2A2626;
+            --charcoal-light: #4A4242;
+            
+            --serif: 'Cormorant Garamond', serif;
+            --sans: 'DM Sans', sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--sans);
+            background: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        /* Grain texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.4;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(248, 245, 240, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--cream-dark);
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        nav.scrolled {
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-logo {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: var(--wine-dark);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+        
+        .nav-item {
+            background: none;
+            border: none;
+            font-family: var(--sans);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--charcoal-light);
+            cursor: pointer;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--wine), var(--gold));
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-item:hover {
+            color: var(--wine);
+        }
+        
+        .nav-item.active::after,
+        .nav-item:hover::after {
+            width: 100%;
+        }
+        
+        .nav-item.active {
+            color: var(--wine);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--wine-dark) 0%, var(--wine) 50%, var(--wine-light) 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 8rem 2rem 4rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-20px, 20px) rotate(5deg); }
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 400;
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+        
+        .hero-subtitle {
+            font-family: var(--serif);
+            font-size: clamp(1.25rem, 4vw, 2rem);
+            color: var(--wine-pale);
+            font-weight: 300;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-description {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 2rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .stat-card:nth-child(2) { animation-delay: 0.1s; }
+        .stat-card:nth-child(3) { animation-delay: 0.2s; }
+        .stat-card:nth-child(4) { animation-delay: 0.3s; }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+        
+        .stat-number {
+            font-family: var(--serif);
+            font-size: 3rem;
+            font-weight: 300;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+        
+        .cta-button {
+            background: white;
+            color: var(--wine-dark);
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            border: none;
+            font-family: var(--sans);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            background: var(--gold);
+            color: white;
+        }
+        
+        /* Section Styling */
+        .section {
+            padding: 6rem 2rem;
+            scroll-margin-top: 100px;
+        }
+        
+        .section:nth-child(even) {
+            background: white;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 400;
+            color: var(--wine-dark);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--wine), var(--gold));
+        }
+        
+        /* Chapter Cards */
+        .chapter-card {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--cream-dark);
+        }
+        
+        .chapter-card:hover {
+            box-shadow: 0 20px 60px rgba(107, 27, 63, 0.1);
+            transform: translateY(-4px);
+        }
+        
+        .chapter-header {
+            padding: 2.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(107, 27, 63, 0.03) 0%, transparent 100%);
+            transition: background 0.3s ease;
+        }
+        
+        .chapter-header:hover {
+            background: linear-gradient(135deg, rgba(107, 27, 63, 0.05) 0%, rgba(212, 175, 55, 0.02) 100%);
+        }
+        
+        .chapter-number {
+            font-family: var(--serif);
+            font-size: 0.75rem;
+            color: var(--wine);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .chapter-title {
+            font-family: var(--serif);
+            font-size: 1.75rem;
+            font-weight: 500;
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+        }
+        
+        .chapter-subtitle {
+            font-size: 1rem;
+            color: var(--charcoal-light);
+            font-style: italic;
+        }
+        
+        .chapter-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--wine-pale);
+            color: var(--wine-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        .chapter-toggle:hover {
+            background: var(--wine);
+            color: white;
+            transform: rotate(90deg);
+        }
+        
+        .chapter-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .chapter-content.expanded {
+            max-height: 2000px;
+        }
+        
+        .chapter-content-inner {
+            padding: 2.5rem;
+            border-top: 1px solid var(--cream-dark);
+        }
+        
+        .chapter-summary {
+            color: var(--charcoal-light);
+            margin-bottom: 2rem;
+            font-size: 1.0625rem;
+            line-height: 1.8;
+        }
+        
+        .chapter-takeaways {
+            background: linear-gradient(135deg, rgba(107, 27, 63, 0.05) 0%, rgba(212, 175, 55, 0.05) 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--wine);
+        }
+        
+        .takeaways-title {
+            font-family: var(--serif);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--wine-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .takeaways-list {
+            list-style: none;
+        }
+        
+        .takeaways-list li {
+            padding: 0.75rem 0;
+            color: var(--charcoal);
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+        }
+        
+        .takeaways-list li::before {
+            content: '◆';
+            color: var(--gold);
+            font-size: 0.875rem;
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+        
+        /* Exercise Cards */
+        .exercises-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .exercise-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            border: 1px solid var(--cream-dark);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .exercise-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--wine), var(--gold));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+        
+        .exercise-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .exercise-card:hover {
+            box-shadow: 0 20px 60px rgba(107, 27, 63, 0.12);
+            transform: translateY(-8px);
+        }
+        
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+        }
+        
+        .exercise-chapter {
+            font-size: 0.75rem;
+            color: var(--wine);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.75rem;
+        }
+        
+        .exercise-title {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+        }
+        
+        .exercise-duration {
+            font-size: 0.875rem;
+            color: var(--charcoal-light);
+            font-style: italic;
+        }
+        
+        .exercise-done-btn {
+            padding: 0.625rem 1.25rem;
+            border-radius: 25px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: 2px solid var(--cream-dark);
+            background: transparent;
+            color: var(--charcoal-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .exercise-done-btn:hover {
+            border-color: var(--wine);
+            color: var(--wine);
+        }
+        
+        .exercise-done-btn.completed {
+            background: var(--wine);
+            color: white;
+            border-color: var(--wine);
+        }
+        
+        .exercise-description {
+            color: var(--charcoal-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        
+        .exercise-steps {
+            margin-top: 1.5rem;
+        }
+        
+        .exercise-step {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: start;
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, var(--wine), var(--wine-light));
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+            font-family: var(--serif);
+        }
+        
+        .step-text {
+            color: var(--charcoal-light);
+            padding-top: 0.375rem;
+            font-size: 0.9375rem;
+        }
+        
+        .exercise-prompts {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(107, 27, 63, 0.03) 0%, transparent 100%);
+            border-radius: 12px;
+        }
+        
+        .exercise-prompt {
+            font-size: 0.9375rem;
+            color: var(--charcoal-light);
+            font-style: italic;
+            margin-bottom: 0.75rem;
+            padding-left: 1rem;
+            border-left: 2px solid var(--wine-pale);
+        }
+        
+        /* Compass Section */
+        .compass-card {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(107, 27, 63, 0.08);
+            margin-bottom: 3rem;
+        }
+        
+        .compass-card h3 {
+            font-family: var(--serif);
+            font-size: 2rem;
+            font-weight: 500;
+            color: var(--wine-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .compass-description {
+            color: var(--charcoal-light);
+            margin-bottom: 2.5rem;
+            font-size: 1.0625rem;
+        }
+        
+        .sliders-container {
+            margin-bottom: 3rem;
+        }
+        
+        .slider-group {
+            margin-bottom: 2.5rem;
+        }
+        
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .slider-header label {
+            font-family: var(--serif);
+            font-size: 1.125rem;
+            font-weight: 500;
+            color: var(--charcoal);
+        }
+        
+        .slider-value {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            color: var(--wine);
+            font-weight: 600;
+        }
+        
+        .slider-hint {
+            font-size: 0.875rem;
+            color: var(--charcoal-light);
+            font-style: italic;
+            margin-top: 0.5rem;
+            opacity: 0.8;
+        }
+        
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, var(--cream-dark) 0%, var(--cream-dark) 100%);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .slider:hover {
+            background: linear-gradient(90deg, var(--wine-pale) 0%, var(--cream-dark) 100%);
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--wine), var(--wine-light));
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(107, 27, 63, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 6px 20px rgba(107, 27, 63, 0.4);
+        }
+        
+        .slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--wine), var(--wine-light));
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 12px rgba(107, 27, 63, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .slider::-moz-range-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 6px 20px rgba(107, 27, 63, 0.4);
+        }
+        
+        #compass-chart {
+            display: block;
+            max-width: 500px;
+            width: 100%;
+            height: auto;
+            margin: 3rem auto;
+        }
+        
+        .save-button {
+            width: 100%;
+            background: linear-gradient(135deg, var(--wine-dark), var(--wine));
+            color: white;
+            padding: 1.25rem;
+            border-radius: 12px;
+            border: none;
+            font-family: var(--sans);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 24px rgba(107, 27, 63, 0.3);
+        }
+        
+        .save-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(107, 27, 63, 0.4);
+            background: linear-gradient(135deg, var(--wine), var(--wine-light));
+        }
+        
+        .save-button:active {
+            transform: translateY(0);
+        }
+        
+        .history-container {
+            background: linear-gradient(135deg, rgba(107, 27, 63, 0.03) 0%, transparent 100%);
+            border-radius: 16px;
+            padding: 2.5rem;
+            border: 1px solid var(--cream-dark);
+        }
+        
+        .history-container h3 {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--wine-dark);
+            margin-bottom: 1.5rem;
+        }
+        
+        .history-item {
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--wine);
+            transition: all 0.3s ease;
+        }
+        
+        .history-item:hover {
+            transform: translateX(8px);
+            box-shadow: 0 4px 20px rgba(107, 27, 63, 0.1);
+        }
+        
+        .history-date {
+            font-size: 0.875rem;
+            color: var(--wine);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .history-values {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            font-size: 0.875rem;
+            color: var(--charcoal-light);
+        }
+        
+        /* Journal Section */
+        .journal-card {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(107, 27, 63, 0.08);
+            margin-bottom: 3rem;
+        }
+        
+        .journal-card h3 {
+            font-family: var(--serif);
+            font-size: 2rem;
+            font-weight: 500;
+            color: var(--wine-dark);
+            margin-bottom: 1.5rem;
+        }
+        
+        .journal-prompts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+        
+        .prompt-btn {
+            background: linear-gradient(135deg, rgba(107, 27, 63, 0.05) 0%, rgba(212, 175, 55, 0.05) 100%);
+            color: var(--wine);
+            border: 1px solid var(--wine-pale);
+            padding: 0.625rem 1.25rem;
+            border-radius: 25px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .prompt-btn:hover {
+            background: var(--wine);
+            color: white;
+            border-color: var(--wine);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(107, 27, 63, 0.2);
+        }
+        
+        #journal-textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 1.5rem;
+            border: 2px solid var(--cream-dark);
+            border-radius: 12px;
+            font-family: var(--sans);
+            font-size: 1rem;
+            line-height: 1.8;
+            resize: vertical;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        #journal-textarea:focus {
+            outline: none;
+            border-color: var(--wine);
+            box-shadow: 0 0 0 4px rgba(107, 27, 63, 0.1);
+        }
+        
+        .journal-entry {
+            background: linear-gradient(135deg, rgba(107, 27, 63, 0.02) 0%, transparent 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--wine);
+            transition: all 0.3s ease;
+        }
+        
+        .journal-entry:hover {
+            transform: translateX(8px);
+            box-shadow: 0 8px 24px rgba(107, 27, 63, 0.08);
+        }
+        
+        .journal-entry-date {
+            font-size: 0.875rem;
+            color: var(--wine);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .journal-entry-text {
+            color: var(--charcoal);
+            white-space: pre-wrap;
+            line-height: 1.8;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--charcoal-light);
+        }
+        
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+        
+        /* Email Signup Section */
+        .signup-section {
+            background: linear-gradient(135deg, var(--wine-dark) 0%, var(--wine) 100%);
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .signup-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        
+        .signup-card {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .signup-card h2 {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 400;
+            color: white;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+        
+        .signup-description {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .signup-button {
+            display: inline-block;
+            background: white;
+            color: var(--wine-dark);
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-family: var(--sans);
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        
+        .signup-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            background: var(--gold);
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--wine-dark) 0%, var(--wine) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        .footer-brand {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            color: var(--wine-pale);
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .footer-tagline {
+            font-size: 0.9375rem;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-links {
+            margin-top: 1.5rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.875rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 2px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1.5rem;
+            }
+            
+            .nav-item {
+                font-size: 0.75rem;
+                letter-spacing: 0.2px;
+            }
+            
+            .hero {
+                padding: 6rem 1.5rem 3rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .section {
+                padding: 4rem 1.5rem;
+            }
+            
+            .exercises-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .compass-card,
+            .journal-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav id="main-nav">
+        <div class="nav-container">
+            <div class="nav-logo">ANANNA</div>
+            <div class="nav-links">
+                <button class="nav-item active" data-section="home">Home</button>
+                <button class="nav-item" data-section="learn">Learn</button>
+                <button class="nav-item" data-section="practice">Practice</button>
+                <button class="nav-item" data-section="compass">Compass</button>
+                <button class="nav-item" data-section="journal">Journal</button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>What You Actually Want</h1>
+            <p class="hero-subtitle">Claiming Intimacy on Your Terms</p>
+            <p class="hero-description">
+                Your practice tool for getting clear on what you want, asking for it directly, and recognizing genuine connection.
+            </p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-exercises">0</div>
+                    <div class="stat-label">Practices</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-checkins">0</div>
+                    <div class="stat-label">Check-ins</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-journal">0</div>
+                    <div class="stat-label">Reflections</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Chapters</div>
+                </div>
+            </div>
+            <button class="cta-button" onclick="scrollToSection('learn')">Start Claiming</button>
+        </div>
+    </section>
+
+    <section id="learn" class="section">
+        <div class="container">
+            <h2 class="section-title">The Material</h2>
+            <div id="chapters-container"></div>
+        </div>
+    </section>
+
+    <section id="practice" class="section">
+        <div class="container">
+            <h2 class="section-title">Practice</h2>
+            <div class="exercises-grid" id="exercises-container"></div>
+        </div>
+    </section>
+
+    <section id="compass" class="section">
+        <div class="container">
+            <h2 class="section-title">Intimacy Compass</h2>
+            
+            <div class="compass-card">
+                <h3>Current State Check-In</h3>
+                <p class="compass-description">Rate how you're feeling right now across these five dimensions:</p>
+                
+                <div class="sliders-container">
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <label>Clarity</label>
+                            <span class="slider-value" id="value-clarity">5/10</span>
+                        </div>
+                        <input type="range" min="0" max="10" value="5" class="slider" id="slider-clarity">
+                        <div class="slider-hint">Do I know what I actually want?</div>
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <label>Safety</label>
+                            <span class="slider-value" id="value-safety">5/10</span>
+                        </div>
+                        <input type="range" min="0" max="10" value="5" class="slider" id="slider-safety">
+                        <div class="slider-hint">Do I feel safe asking for it?</div>
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <label>Connection</label>
+                            <span class="slider-value" id="value-connection">5/10</span>
+                        </div>
+                        <input type="range" min="0" max="10" value="5" class="slider" id="slider-connection">
+                        <div class="slider-hint">Is this genuine or are we performing?</div>
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <label>Pleasure</label>
+                            <span class="slider-value" id="value-pleasure">5/10</span>
+                        </div>
+                        <input type="range" min="0" max="10" value="5" class="slider" id="slider-pleasure">
+                        <div class="slider-hint">Am I actually enjoying this?</div>
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <label>Agency</label>
+                            <span class="slider-value" id="value-agency">5/10</span>
+                        </div>
+                        <input type="range" min="0" max="10" value="5" class="slider" id="slider-agency">
+                        <div class="slider-hint">Am I choosing this or managing him?</div>
+                    </div>
+                </div>
+
+                <canvas id="compass-chart" width="500" height="500"></canvas>
+
+                <button class="save-button" onclick="saveCompassEntry()">Save Check-In</button>
+            </div>
+
+            <div id="compass-history" class="history-container" style="display: none;">
+                <h3>Recent Check-Ins</h3>
+                <div id="history-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="journal" class="section">
+        <div class="container">
+            <h2 class="section-title">Journal</h2>
+            
+            <div class="journal-card">
+                <h3>New Entry</h3>
+                <div class="journal-prompts">
+                    <button class="prompt-btn" onclick="insertPrompt('What did I want today that I didn\'t ask for?')">What did I want?</button>
+                    <button class="prompt-btn" onclick="insertPrompt('When did I feel genuine connection vs. performance?')">Genuine vs. Performance?</button>
+                    <button class="prompt-btn" onclick="insertPrompt('What boundary did I hold (or wish I had)?')">Boundaries</button>
+                    <button class="prompt-btn" onclick="insertPrompt('What pleasure did I claim without apologizing?')">Pleasure Claimed</button>
+                </div>
+                <textarea 
+                    id="journal-textarea"
+                    placeholder="What are you noticing about your desires, your boundaries, and your pleasure?"
+                ></textarea>
+                <button class="save-button" onclick="saveJournalEntry()">Save Entry</button>
+            </div>
+
+            <div id="journal-entries"></div>
+        </div>
+    </section>
+
+    <section class="signup-section">
+        <div class="container">
+            <div class="signup-card">
+                <h2>Stay Connected</h2>
+                <p class="signup-description">
+                    Get insights, practices, and reflections on claiming what you actually want delivered to your inbox.
+                </p>
+                <a href="http://eepurl.com/jBM642" target="_blank" class="signup-button">Join Our Community</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="footer-brand">ANANNA Embodiment</p>
+            <p class="footer-tagline">Clarity · Agency · Pleasure · No Apologies</p>
+            <p class="footer-links">
+                <a href="http://eepurl.com/jBM642" target="_blank">Join Email List</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Data
+        const CHAPTERS = [
+            {
+                id: 1,
+                title: "Getting Clear",
+                subtitle: "What Do You Actually Want?",
+                summary: "You've spent years performing what you think you should want. This chapter is about excavation. Digging out what YOU actually want from intimacy, not what makes you a good partner or matches the script.",
+                keyTakeaways: [
+                    "Performed desire vs. real desire are different things",
+                    "Your wants don't need justification",
+                    "The gap between body wants and head 'shoulds' is where desire got lost"
+                ]
+            },
+            {
+                id: 2,
+                title: "Asking Directly",
+                subtitle: "Communication Without Managing",
+                summary: "Say what you need. Don't teach, don't hint, don't perform. Learn to ask for what you want without turning into his intimacy coach or emotional labor provider.",
+                keyTakeaways: [
+                    "Teaching puts you in charge of his learning. Asking puts you in charge of your pleasure",
+                    "Hinting is exhausting. Direct asking removes all of that",
+                    "You're not his teacher. You're his partner"
+                ]
+            },
+            {
+                id: 3,
+                title: "Reading the Difference",
+                subtitle: "Presence vs. Performance",
+                summary: "He's doing everything 'right' but it still feels off. Learn to trust what your body is telling you and spot the difference between genuine presence and performed techniques.",
+                keyTakeaways: [
+                    "Your body knows the difference even when your head doesn't",
+                    "The Good Student follows steps without actual connection",
+                    "Presence regulates your nervous system. Performance doesn't"
+                ]
+            },
+            {
+                id: 4,
+                title: "Your Nervous System",
+                subtitle: "You Need Regulation Too",
+                summary: "His regulation matters. So does yours. Why you shut down even when he's doing better, and what to do about your own dysregulation.",
+                keyTakeaways: [
+                    "You can be dysregulated even when he's present",
+                    "Fawning during sex is a trauma response",
+                    "Self-regulation tools that don't depend on him"
+                ]
+            },
+            {
+                id: 5,
+                title: "Holding Boundaries",
+                subtitle: "When It's Not Working",
+                summary: "You're allowed to leave. You're allowed to decide he's not getting it fast enough. Recognizing when someone isn't actually learning and when to cut your losses.",
+                keyTakeaways: [
+                    "Time doesn't fix someone who's not genuinely trying",
+                    "Sunk cost fallacy keeps you stuck",
+                    "Staying isn't always growth. Sometimes leaving is"
+                ]
+            },
+            {
+                id: 6,
+                title: "Pleasure Without Apology",
+                subtitle: "Claiming What Feels Good",
+                summary: "Stop performing pleasure. Start receiving it. Reclaim your body from performance and figure out what actually feels good to you without apologizing.",
+                keyTakeaways: [
+                    "Your pleasure doesn't need justification",
+                    "Receiving without reciprocity anxiety is a skill",
+                    "Your body is not a performance. It's your home"
+                ]
+            }
+        ];
+
+        const EXERCISES = [
+            {
+                id: 1,
+                chapter: 1,
+                title: "Clarity Mapping",
+                duration: "15 minutes",
+                description: "Map what you actually want versus what you think you should want.",
+                steps: [
+                    "Get a notebook and find a quiet space",
+                    "Close your eyes and recall the last time touch felt genuinely good",
+                    "Write: What was happening? Where? How? What energy?",
+                    "Now write: What does the script say you should want?",
+                    "Find the gap: Where do they match? Where do they contradict?",
+                    "Write your clarity statement: 'Right now, what I actually want is...'"
+                ]
+            },
+            {
+                id: 2,
+                chapter: 2,
+                title: "Direct Ask Practice",
+                duration: "10 minutes",
+                description: "Practice asking directly without hinting or managing.",
+                steps: [
+                    "Pick 3 small non-sexual asks for this week",
+                    "Turn each hint into a direct statement",
+                    "Example: 'What do you feel like?' → 'I want Thai food tonight'",
+                    "Notice your urge to soften or justify",
+                    "Resist it. Just state what you want",
+                    "Track: How does direct asking feel? What happens?"
+                ]
+            },
+            {
+                id: 3,
+                chapter: 3,
+                title: "Presence Check",
+                duration: "5 minutes",
+                description: "Learn to recognize presence versus performance in the moment.",
+                prompts: [
+                    "During/after intimacy: Was he in his head or in his body?",
+                    "Did his touch respond to me or follow a script?",
+                    "Could I predict every move or was there spontaneity?",
+                    "Did my nervous system feel safer or more vigilant?",
+                    "Was I present or performing my response?",
+                    "One word to describe the energy: Connected or Distant?"
+                ]
+            },
+            {
+                id: 4,
+                chapter: 4,
+                title: "Self-Regulation Check-In",
+                duration: "5 minutes",
+                description: "Practice checking your regulation state before intimacy.",
+                steps: [
+                    "Before any intimate moment, pause",
+                    "Close your eyes and scan your body",
+                    "Notice: Where am I tense? How's my breath?",
+                    "Ask: Am I actually regulated or performing willingness?",
+                    "Rate yourself: Calm (1-10) or Anxious?",
+                    "Decide: Do I need to regulate first or am I ready?",
+                    "It's okay to say 'not now' based on this check"
+                ]
+            },
+            {
+                id: 5,
+                chapter: 5,
+                title: "Boundary Rehearsal",
+                duration: "10 minutes",
+                description: "Practice scripts for holding boundaries and hard conversations.",
+                steps: [
+                    "Pick one boundary you need to set or conversation you need to have",
+                    "Write out exactly what you want to say (no softening)",
+                    "Practice saying it out loud to yourself",
+                    "Notice where you want to add apologies or justifications",
+                    "Remove them. Keep it direct",
+                    "Say it 3 times until it feels natural",
+                    "Plan when you'll actually have the conversation"
+                ]
+            },
+            {
+                id: 6,
+                chapter: 6,
+                title: "Pleasure Without Apology",
+                duration: "Ongoing",
+                description: "Practice one act of claiming real pleasure over performed pleasure.",
+                prompts: [
+                    "This week: Make one real sound instead of performed",
+                    "Redirect once instead of faking enjoyment",
+                    "Ask for one thing you actually want",
+                    "Use your hand or a toy without apologizing",
+                    "Stop something that's not working mid-way",
+                    "Receive pleasure without rushing to reciprocate",
+                    "After: What did claiming your pleasure feel like?"
+                ]
+            }
+        ];
+
+        // State
+        let appData = {
+            completedExercises: [],
+            compassHistory: [],
+            journalEntries: [],
+            compassData: {
+                clarity: 5,
+                safety: 5,
+                connection: 5,
+                pleasure: 5,
+                agency: 5
+            }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            initializeNav();
+            renderChapters();
+            renderExercises();
+            initializeSliders();
+            drawCompassChart();
+            renderCompassHistory();
+            renderJournalEntries();
+            updateStats();
+            
+            // Scroll effects
+            window.addEventListener('scroll', function() {
+                const nav = document.getElementById('main-nav');
+                if (window.scrollY > 100) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+                updateActiveNav();
+            });
+        });
+
+        function loadData() {
+            const saved = localStorage.getItem('anannaDataFemale');
+            if (saved) {
+                const data = JSON.parse(saved);
+                appData.completedExercises = data.completedExercises || [];
+                appData.compassHistory = data.compassHistory || [];
+                appData.journalEntries = data.journalEntries || [];
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('anannaDataFemale', JSON.stringify({
+                completedExercises: appData.completedExercises,
+                compassHistory: appData.compassHistory,
+                journalEntries: appData.journalEntries
+            }));
+        }
+
+        function initializeNav() {
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const section = this.getAttribute('data-section');
+                    scrollToSection(section);
+                });
+            });
+        }
+
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function updateActiveNav() {
+            const sections = document.querySelectorAll('section[id]');
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-section') === current) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        function renderChapters() {
+            const container = document.getElementById('chapters-container');
+            CHAPTERS.forEach(chapter => {
+                const card = document.createElement('div');
+                card.className = 'chapter-card';
+                card.innerHTML = `
+                    <div class="chapter-header" onclick="toggleChapter(${chapter.id})">
+                        <div>
+                            <div class="chapter-number">Chapter ${chapter.id}</div>
+                            <div class="chapter-title">${chapter.title}</div>
+                            <div class="chapter-subtitle">${chapter.subtitle}</div>
+                        </div>
+                        <div class="chapter-toggle" id="toggle-${chapter.id}">+</div>
+                    </div>
+                    <div class="chapter-content" id="content-${chapter.id}">
+                        <div class="chapter-content-inner">
+                            <p class="chapter-summary">${chapter.summary}</p>
+                            <div class="chapter-takeaways">
+                                <div class="takeaways-title">Key Takeaways</div>
+                                <ul class="takeaways-list">
+                                    ${chapter.keyTakeaways.map(t => `<li>${t}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function toggleChapter(id) {
+            const content = document.getElementById(`content-${id}`);
+            const toggle = document.getElementById(`toggle-${id}`);
+            
+            if (content.classList.contains('expanded')) {
+                content.classList.remove('expanded');
+                toggle.textContent = '+';
+            } else {
+                content.classList.add('expanded');
+                toggle.textContent = '−';
+            }
+        }
+
+        function renderExercises() {
+            const container = document.getElementById('exercises-container');
+            EXERCISES.forEach(exercise => {
+                const isCompleted = appData.completedExercises.includes(exercise.id);
+                const card = document.createElement('div');
+                card.className = 'exercise-card';
+                card.innerHTML = `
+                    <div class="exercise-header">
+                        <div class="exercise-info">
+                            <div class="exercise-chapter">Chapter ${exercise.chapter}</div>
+                            <div class="exercise-title">${exercise.title}</div>
+                            <div class="exercise-duration">${exercise.duration}</div>
+                        </div>
+                        <button class="exercise-done-btn ${isCompleted ? 'completed' : ''}" 
+                                onclick="toggleExercise(${exercise.id})">
+                            ${isCompleted ? '✓ Done' : 'Mark Done'}
+                        </button>
+                    </div>
+                    <p class="exercise-description">${exercise.description}</p>
+                    ${exercise.steps ? `
+                        <div class="exercise-steps">
+                            ${exercise.steps.map((step, idx) => `
+                                <div class="exercise-step">
+                                    <div class="step-number">${idx + 1}</div>
+                                    <div class="step-text">${step}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                    ${exercise.prompts ? `
+                        <div class="exercise-prompts">
+                            ${exercise.prompts.map(p => `<div class="exercise-prompt">${p}</div>`).join('')}
+                        </div>
+                    ` : ''}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function toggleExercise(id) {
+            if (appData.completedExercises.includes(id)) {
+                appData.completedExercises = appData.completedExercises.filter(x => x !== id);
+            } else {
+                appData.completedExercises.push(id);
+            }
+            saveData();
+            updateStats();
+            
+            const button = event.target;
+            const isCompleted = appData.completedExercises.includes(id);
+            button.textContent = isCompleted ? '✓ Done' : 'Mark Done';
+            button.className = `exercise-done-btn ${isCompleted ? 'completed' : ''}`;
+        }
+
+        function initializeSliders() {
+            const dimensions = ['clarity', 'safety', 'connection', 'pleasure', 'agency'];
+            dimensions.forEach(dim => {
+                const slider = document.getElementById(`slider-${dim}`);
+                const valueDisplay = document.getElementById(`value-${dim}`);
+                
+                slider.addEventListener('input', function() {
+                    const value = parseInt(this.value);
+                    appData.compassData[dim] = value;
+                    valueDisplay.textContent = value + '/10';
+                    drawCompassChart();
+                });
+            });
+        }
+
+        function drawCompassChart() {
+            const canvas = document.getElementById('compass-chart');
+            const ctx = canvas.getContext('2d');
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = Math.min(centerX, centerY) - 80;
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Grid
+            ctx.strokeStyle = '#E8E3DC';
+            ctx.lineWidth = 1;
+            for (let i = 1; i <= 5; i++) {
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, (radius / 5) * i, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+            
+            // Axes
+            const dimensions = ['Clarity', 'Safety', 'Connection', 'Pleasure', 'Agency'];
+            const angleStep = (Math.PI * 2) / 5;
+            
+            ctx.strokeStyle = '#E8E3DC';
+            ctx.lineWidth = 1.5;
+            dimensions.forEach((dim, i) => {
+                const angle = angleStep * i - Math.PI / 2;
+                const x = centerX + radius * Math.cos(angle);
+                const y = centerY + radius * Math.sin(angle);
+                
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.lineTo(x, y);
+                ctx.stroke();
+                
+                // Labels
+                ctx.fillStyle = '#6B1B3F';
+                ctx.font = '600 14px DM Sans';
+                ctx.textAlign = 'center';
+                const labelX = centerX + (radius + 40) * Math.cos(angle);
+                const labelY = centerY + (radius + 40) * Math.sin(angle);
+                ctx.fillText(dim, labelX, labelY + 5);
+            });
+            
+            // Data
+            const keys = ['clarity', 'safety', 'connection', 'pleasure', 'agency'];
+            const values = keys.map(key => appData.compassData[key]);
+            
+            ctx.beginPath();
+            ctx.strokeStyle = '#8B2952';
+            ctx.fillStyle = 'rgba(139, 41, 82, 0.2)';
+            ctx.lineWidth = 3;
+            
+            values.forEach((value, i) => {
+                const angle = angleStep * i - Math.PI / 2;
+                const distance = (value / 10) * radius;
+                const x = centerX + distance * Math.cos(angle);
+                const y = centerY + distance * Math.sin(angle);
+                
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            
+            // Points
+            values.forEach((value, i) => {
+                const angle = angleStep * i - Math.PI / 2;
+                const distance = (value / 10) * radius;
+                const x = centerX + distance * Math.cos(angle);
+                const y = centerY + distance * Math.sin(angle);
+                
+                ctx.beginPath();
+                ctx.fillStyle = '#6B1B3F';
+                ctx.arc(x, y, 6, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }
+
+        function saveCompassEntry() {
+            const entry = {
+                ...appData.compassData,
+                timestamp: new Date().toISOString(),
+                date: new Date().toLocaleDateString()
+            };
+            
+            appData.compassHistory.unshift(entry);
+            saveData();
+            
+            const dimensions = ['clarity', 'safety', 'connection', 'pleasure', 'agency'];
+            dimensions.forEach(dim => {
+                appData.compassData[dim] = 5;
+                document.getElementById(`slider-${dim}`).value = 5;
+                document.getElementById(`value-${dim}`).textContent = '5/10';
+            });
+            
+            drawCompassChart();
+            renderCompassHistory();
+            updateStats();
+        }
+
+        function renderCompassHistory() {
+            const container = document.getElementById('compass-history');
+            const list = document.getElementById('history-list');
+            
+            if (appData.compassHistory.length === 0) {
+                container.style.display = 'none';
+                return;
+            }
+            
+            container.style.display = 'block';
+            list.innerHTML = '';
+            
+            appData.compassHistory.slice(0, 5).forEach(entry => {
+                const item = document.createElement('div');
+                item.className = 'history-item';
+                item.innerHTML = `
+                    <div class="history-date">${entry.date}</div>
+                    <div class="history-values">
+                        <span>💡 Clarity: ${entry.clarity}</span>
+                        <span>🛡️ Safety: ${entry.safety}</span>
+                        <span>🤝 Connection: ${entry.connection}</span>
+                        <span>😊 Pleasure: ${entry.pleasure}</span>
+                        <span>✊ Agency: ${entry.agency}</span>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function insertPrompt(prompt) {
+            const textarea = document.getElementById('journal-textarea');
+            textarea.value = prompt + '\n\n';
+            textarea.focus();
+        }
+
+        function saveJournalEntry() {
+            const textarea = document.getElementById('journal-textarea');
+            const text = textarea.value.trim();
+            
+            if (!text) return;
+            
+            const entry = {
+                id: Date.now(),
+                text: text,
+                timestamp: new Date().toISOString(),
+                date: new Date().toLocaleDateString()
+            };
+            
+            appData.journalEntries.unshift(entry);
+            saveData();
+            
+            textarea.value = '';
+            renderJournalEntries();
+            updateStats();
+        }
+
+        function renderJournalEntries() {
+            const container = document.getElementById('journal-entries');
+            
+            if (appData.journalEntries.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📖</div>
+                        <p>No journal entries yet. Start reflecting on what you actually want.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            appData.journalEntries.forEach(entry => {
+                const div = document.createElement('div');
+                div.className = 'journal-entry';
+                div.innerHTML = `
+                    <div class="journal-entry-date">${entry.date}</div>
+                    <div class="journal-entry-text">${entry.text}</div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function updateStats() {
+            document.getElementById('stat-exercises').textContent = appData.completedExercises.length;
+            document.getElementById('stat-checkins').textContent = appData.compassHistory.length;
+            document.getElementById('stat-journal').textContent = appData.journalEntries.length;
+        }
+    </script>
+</body>
+</html>
